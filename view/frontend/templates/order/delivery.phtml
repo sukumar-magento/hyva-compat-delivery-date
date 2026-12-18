@@ -1,0 +1,32 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä version of Mage2Expert_DeliveryDate::order/delivery.phtml
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Mage2Expert\DeliveryDate\Block\Order\Delivery;
+
+/** @var Delivery $block */
+/** @var Escaper $escaper */
+
+$rows = $block->getRows();
+if (!$rows) {
+    return;
+}
+?>
+<div class="m2e-delivery-info card p-4 mt-4">
+    <p class="text-lg mb-2"><?= $escaper->escapeHtml($block->getTitle()) ?></p>
+    <div class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 lg:grid-cols-4 gap-2">
+        <?php foreach ($rows as $row): ?>
+            <div class="w-full py-2 m2e-delivery-info__<?= $escaper->escapeHtmlAttr($row['code']) ?>">
+                <p class="font-semibold mb-2"><?= $escaper->escapeHtml($row['label']) ?></p>
+                <div class="box-content break-words">
+                    <?= /* @noEscape */ nl2br($escaper->escapeHtml($row['value'])) ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>

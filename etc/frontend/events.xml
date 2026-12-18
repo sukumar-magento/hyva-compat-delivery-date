@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="layout_load_before">
+        <observer name="mage2expert_hyvacompat_deliverydate_standalone_layout_handle"
+                  instance="Mage2Expert\HyvaCompatDeliveryDate\Observer\AddHyvaStandaloneLayoutHandle"/>
+    </event>
+</config>
